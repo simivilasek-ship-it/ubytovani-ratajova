@@ -156,7 +156,7 @@ const shared = [
   },
   {
     id: 3,
-    title: "Samostatné vstupy",
+    title: "Neprůchozí pokoje",
     text: "Do pokoje se chodí přímo z chodby. Nikdo vám neprochází přes pokoj.",
   },
 ];
