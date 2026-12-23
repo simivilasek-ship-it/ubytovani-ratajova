@@ -22,6 +22,6 @@ writeFileSync("dist/index.html", html);
 writeFileSync(
   "index.html",
   html
-    .replace(/(["( ])\.\/(assets|foto|favicon)/g, "$1./dist/$2")
+    .replace(/(["( ])\.\/(assets|foto|favicon|apple-touch-icon)/g, "$1./dist/$2")
     .replace('id="root"', 'id="root" data-path="./dist/"'),
 );
