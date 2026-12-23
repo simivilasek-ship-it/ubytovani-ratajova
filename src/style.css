@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "@fontsource-variable/open-sans";
+@theme {
+  --color-olive: #475f39;
+  --color-olive-dark: #293a26;
+  --color-forest: #293a26;
+  --color-ink: #252d21;
+  --color-muted: #555c4f;
+  --color-paper: #fbf9f3;
+  --color-linen: #efefe5;
+  --color-line: #d9dacb;
+}
+@layer base {
+  body {
+    @apply bg-paper text-ink;
+    font:
+      17px/1.6 "Open Sans Variable",
+      sans-serif;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(46px, 6.1vw, 104px);
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+  }
+  h2 {
+    font-size: clamp(31px, 3.1vw, 48px);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+  h3 {
+    font-size: clamp(21px, 1.7vw, 26px);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+  :focus-visible {
+    outline: 3px solid #8aa474;
+    outline-offset: 3px;
+  }
+  label {
+    @apply min-w-0 text-[15px] font-semibold;
+  }
+  input,
+  select,
+  textarea {
+    @apply mt-1.5 block h-12 w-full min-w-0 rounded-lg border border-[#8f8778] bg-white px-3.5 text-base font-normal;
+  }
+  textarea {
+    @apply h-auto py-3;
+  }
+}
+@layer components {
+  .wrap {
+    width: min(90%, 1320px);
+    margin-inline: auto;
+  }
+  .space-section {
+    padding-block: clamp(60px, 6.5vw, 108px);
+  }
+  .split {
+    @apply grid gap-10 lg:grid-cols-2 lg:gap-[7%];
+  }
+  .lead {
+    @apply mt-4 max-w-[52ch] text-lg text-muted;
+  }
+  .btn,
+  .btn-outline {
+    @apply inline-flex min-h-13 items-center justify-center gap-2 rounded-lg border-2 px-6 text-base font-semibold transition-colors hover:no-underline;
+  }
+  .btn {
+    @apply border-olive bg-olive text-white hover:border-olive-dark hover:bg-olive-dark;
+  }
+  .btn-outline {
+    @apply border-olive text-olive hover:bg-olive hover:text-white;
+  }
+  .btn-small {
+    @apply min-h-11 px-4 text-[15px] whitespace-nowrap;
+  }
+  .step {
+    @apply grid size-11 place-items-center rounded-lg border border-[#8f8778] text-xl hover:bg-linen disabled:cursor-default disabled:opacity-35;
+  }
+  .plain {
+    @apply grid gap-2;
+  }
+  .contact dt {
+    @apply mt-5 text-[15px] text-muted;
+  }
+  .faq {
+    @apply border-b border-line;
+  }
+  .faq summary {
+    @apply flex items-center justify-between gap-4 py-5 text-lg font-semibold;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "+";
+    @apply grid size-8 shrink-0 place-items-center rounded-full bg-linen text-xl font-normal text-olive;
+  }
+  .faq[open] summary::after {
+    content: "−";
+  }
+  .logo {
+    display: inline-block;
+    font-size: clamp(15px, 1.35vw, 22px);
+    text-transform: uppercase;
+    letter-spacing: 0.105em;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .logo b {
+    letter-spacing: 0.025em;
+  }
+  header .logo b {
+    color: var(--color-olive);
+  }
+}
+@media (max-width: 640px) {
+  header .logo {
+    font-size: 11px;
+  }
+  header .logo b {
+    display: block;
+    font-size: 16px;
+  }
+}
+@media (min-width: 768px) {
+  .hero {
+    min-height: clamp(540px, 46vw, 800px);
+  }
+  .hero-photo {
+    mask-image: linear-gradient(90deg, transparent, #0003 10%, black 38%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

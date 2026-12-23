@@ -1,0 +1,11 @@
+node_modules/
+dist/
+archiv/
+.claude/
+*.zip
+/index.html
+/nahled.jpg
+/mobil.jpg
+/pokoje.jpg
+/pokoje-mobil.jpg
+/paticka.jpg
